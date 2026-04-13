@@ -1,0 +1,10 @@
+// prisma/base/datasource.prisma
+datasource db {
+  provider = "sqlite"
+}
+
+generator client {
+  provider        = "prisma-client"
+  output          = "../client"
+  previewFeatures = ["relationJoins"]
+}

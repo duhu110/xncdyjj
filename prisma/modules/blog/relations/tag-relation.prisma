@@ -1,0 +1,25 @@
+// prisma/modules/blog/relations/tag-relation.prisma
+model Tag {
+  id        Int      @id @default(autoincrement())
+  name      String   @unique
+  slug      String   @unique
+  
+  posts     TagOnPost[]
+  
+  createdAt DateTime @default(now())
+
+  @@map("tags")
+}
+
+model TagOnPost {
+  postId    Int      @map("post_id")
+  tagId     Int      @map("tag_id")
+  
+  post      Post     @relation(fields: [postId], references: [id], onDelete: Cascade)
+  tag       Tag      @relation(fields: [tagId], references: [id], onDelete: Cascade)
+  
+  assignedAt DateTime @default(now())
+
+  @@id([postId, tagId])
+  @@map("tag_on_posts")
+}

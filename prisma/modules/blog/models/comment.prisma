@@ -1,0 +1,22 @@
+// prisma/modules/blog/models/comment.prisma
+model Comment {
+  id        Int      @id @default(autoincrement())
+  content   String
+  authorId  String   @map("author_id")
+  postId    Int      @map("post_id")
+  parentId  Int?     @map("parent_id")
+  
+  // 关系
+  post      Post     @relation(fields: [postId], references: [id], onDelete: Cascade)
+  parent    Comment? @relation("CommentTree", fields: [parentId], references: [id])
+  replies   Comment[] @relation("CommentTree")
+  
+  likes     Int      @default(0)
+  status    CommentStatus @default(PENDING)
+  
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([postId, createdAt(sort: Desc)])
+  @@map("comments")
+}

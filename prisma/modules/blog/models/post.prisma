@@ -1,0 +1,31 @@
+// prisma/modules/blog/models/post.prisma
+model Post {
+  id        Int      @id @default(autoincrement())
+  title     String
+  slug      String   @unique
+  content   String
+  excerpt   String?
+  views     Int      @default(0)
+  
+  // 作者标识由上层认证系统提供，Blog 模块不维护到 auth.User 的外键
+  authorId  String   @map("author_id")
+  
+  // 外键（指向本模块的 Category）
+  categoryId Int?    @map("category_id")
+  
+  // 关系
+  category  Category? @relation(fields: [categoryId], references: [id])
+  comments  Comment[]
+  tags      TagOnPost[]
+  
+  status    PostStatus @default(DRAFT)
+  publishedAt DateTime?
+  
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([authorId])
+  @@index([slug])
+  @@index([status, publishedAt])
+  @@map("posts")
+}
