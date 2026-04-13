@@ -1,6 +1,6 @@
 // app/blog/page.tsx
 import { getPostsAction } from "@/app/actions/blog";
-import { CreatePostForm } from "./create-post-form";
+import { CreatePostForm } from "./_components/create-post-form";
 
 export default async function BlogPage() {
   const posts = await getPostsAction();
