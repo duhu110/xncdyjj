@@ -1,6 +1,6 @@
 "use client";
 import { cn } from "@/lib/utils";
-import { Logo } from "@/components/home/logo";
+import { Logo } from "@/components/logo";
 import { useScroll } from "@/hooks/use-scroll";
 import { Button } from "@/components/ui/button";
 import { MobileNav } from "@/components/home/mobile-nav";
@@ -57,7 +57,7 @@ export function HeaderSection() {
             ))}
           </div>
           <Button asChild size="sm" variant="outline">
-            <Link href="/blog">man</Link>
+            <Link href="/man">man</Link>
           </Button>
           <Button asChild size="sm">
             <Link href="/blog">crop</Link>
