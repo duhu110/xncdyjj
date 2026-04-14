@@ -10,9 +10,14 @@ export default function ManAuthLayout({
   return (
     <SidebarProvider>
       <AppSidebar />
-      <SidebarInset className="flex h-screen flex-col overflow-hidden p-4 md:p-6">
+      {/* 恢复最纯粹的 flex 布局，不做任何样式包装 */}
+      <SidebarInset className="flex h-screen flex-col overflow-hidden">
+        {/* Header 内部已经写好了 margin，它会在顶部飘着 */}
         <AppHeader />
-        <div className="mt-4 flex-1 overflow-y-auto">{children}</div>
+        {/* 下方的滚动内容区，自带安全边距 */}
+        <div className="flex-1 overflow-y-auto p-4 md:p-6">
+          {children}
+        </div>
       </SidebarInset>
     </SidebarProvider>
   );

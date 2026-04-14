@@ -32,12 +32,9 @@ export function NavUser() {
 
   const handleLogout = () => {
     // 1. 清除本地存储的 token/用户信息（如果有）
-    localStorage.removeItem("man-token");
-    sessionStorage.removeItem("man-user");
-
+    document.cookie = 'man_access_token=; path=/man; expires=Thu, 01 Jan 1970 00:00:00 GMT'
     // 2. 跳转到登录页
     router.push("/man/auth");
-
     // 或者跳转到首页
     // router.push('/');
   };

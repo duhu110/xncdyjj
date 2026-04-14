@@ -116,8 +116,7 @@ export function LoginForm() {
       // TODO: 替换成真实登录接口
       await new Promise((resolve) => setTimeout(resolve, 1000));
       console.log("登录成功", { phone, otp });
-      localStorage.setItem("man-token", "MOCK");
-      sessionStorage.setItem("man-user", "MOCK");
+      document.cookie = `man_access_token=man_token_123; path=/man; max-age=86400`
       router.push("/man");
     } catch {
       setOtpError("验证码错误或已失效，请重新输入");

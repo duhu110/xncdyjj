@@ -29,21 +29,21 @@ export const navGroups: SidebarNavGroup[] = [
     label: "Overview",
     items: [
       {
-        title: "Dashboard",
-        path: "#/dashboard",
+        title: "概览",
+        path: "/man",
         icon: <LayoutGridIcon />,
         isActive: true,
-      },
-      {
-        title: "Sales",
-        path: "#/sales",
-        icon: <BarChart3Icon />,
       },
     ],
   },
   {
-    label: "Store",
+    label: "企业管理",
     items: [
+      {
+        title: "企业列表",
+        path: "/man/crop",
+        icon: <UsersIcon />,
+      },
       {
         title: "Orders",
         path: "#/orders",
@@ -63,11 +63,6 @@ export const navGroups: SidebarNavGroup[] = [
           { title: "Inventory", path: "#/products/inventory" },
           { title: "Collections", path: "#/products/collections" },
         ],
-      },
-      {
-        title: "Customers",
-        path: "#/customers",
-        icon: <UsersIcon />,
       },
       {
         title: "Marketing",
